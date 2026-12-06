@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Loading...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <canvas id="mandala-canvas" class="mandala-canvas"></canvas>
+    <div class="ambient-grid" id="parallax-grid"></div>
+    <div class="ambient-glow ambient-glow-primary" id="parallax-glow"></div>
+    <div class="ambient-glow ambient-glow-secondary"></div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-mark" id="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="nav-brand-text"></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    <button type="button" class="sql-sync-pill" id="refresh-data-btn" title="Pull latest rows from SQL database">
+        <span class="sync-indicator" aria-hidden="true"></span>
+        <span id="sql-sync-label">SQL Live</span>
+      </button>
+    </div>
+  </header>
+  <main id="app-main">
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content" id="hero-content">
+          <div class="hero-eyebrow" id="hero-eyebrow">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span id="hero-role-badge"></span>
+          </div>
+          <h1 class="hero-title" id="hero-name"></h1>
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+          <div class="hero-actions" id="hero-actions"></div>
+          <div class="hero-metrics" id="hero-metrics"></div>
+        </div>
+        <div class="hero-visual" id="hero-visual">
+          <div class="avatar-stage" id="avatar-stage">
+            <div class="avatar-frame" id="avatar-frame">
+              <div class="avatar-parallax-layer" id="avatar-parallax-layer">
+                <video
+                  id="hero-avatar"
+                  class="avatar-img"
+                  src="/assets/tushar-vid.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                ></video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="experience" class="section reveal-section" data-reveal="slide-right">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 // Career Trajectory</span>
+          <h2 class="section-title type-target">Work Experience</h2>
+        </div>
+        <div class="experience-layout">
+  <div class="experience-list" id="experience-list"></div>
+  <aside class="companion-stage">
+    <img
+      class="companion-avatar-img"
+      src="/assets/tushar1.jpg"
+      alt="Developer at work"
+    >
+  </aside>
+</div>
+      </div>
+    </section>
+    <section id="projects" class="section reveal-section" data-reveal="mandala-form">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 // Systems &amp; Architecture</span>
+          <h2 class="section-title type-target">Featured Projects</h2>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+    <section id="skills" class="section reveal-section" data-reveal="slide-left">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+                        <span class="section-kicker">03 // Technical Stack</span>
+            <h2 class="section-title type-target">Skills &amp; Capabilities</h2>
+          </div>
+          <div class="skill-filters" id="skill-filters" role="tablist" aria-label="Filter skills by category"></div>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+    <section id="education" class="section reveal-section" data-reveal="slide-right">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 // Academic Foundation</span>
+          <h2 class="section-title type-target">Education</h2>
+        </div>
+        <div class="stack-list edu-grid" id="education-list"></div>
+      </div>
+    </section>
+    <section id="certifications" class="section reveal-section" data-reveal="mandala-form">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 // Verified Credentials</span>
+          <h2 class="section-title type-target">Certifications</h2>
+        </div>
+        <div class="stack-list cert-grid" id="certifications-list"></div>
+      </div>
+    </section>
+    <section id="contact" class="section contact-section reveal-section" data-reveal="depth-zoom">
+      <div class="container">
+        <div class="contact-card" id="contact-card"></div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy"></p>
+      <p class="footer-meta">Powered by FastAPI + SQLAlchemy • Live SQL-Driven Portfolio</p>
+    </div>
+  </footer>
+  <div class="error-banner" id="error-banner" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
